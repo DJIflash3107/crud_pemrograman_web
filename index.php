@@ -99,6 +99,13 @@
 
 <body>
 
+    <?php
+    if (!isset($_COOKIE["user"])) {
+        header("Location: login.php");
+        exit;
+    }
+    ?>
+
     <div
         style="display: flex; flex-direction: column; height: 100vh; align-items: center; justify-content: center; gap: 4rem">
         <div
@@ -107,6 +114,12 @@
             <div style="display: flex; gap: 1rem;">
                 <a style="color: white; text-decoration: none; font-weight: 600;" href="index.php">Mahasiswa</a>
                 <a style="color: white; text-decoration: none; font-weight: 400;" href="prodi.php">Prodi</a>
+                <a style="color: white; text-decoration: none; font-weight: 400;" href="profile.php">Profile</a>
+                <form method="post">
+                    <button
+                        style="color: white; text-decoration: none; font-weight: 400; background-color: transparent; stroke: none; outline: none; border: none; font-size: 16px; cursor: pointer;"
+                        type="submit" name="logout">Logout</button>
+                </form>
             </div>
         </div>
 
@@ -181,6 +194,18 @@
             </div>
         </div>
     </div>
+
+    <?php
+    if (isset($_POST['logout'])) {
+        setcookie("user", "", time() - 3600, "/");
+
+        echo "<script>
+                        alert('Logout Berhasil!');
+                        window.location.href = 'login.php';
+                      </script>";
+        exit;
+    }
+    ?>
 
     <script>
         let studentIdToDelete = null;
